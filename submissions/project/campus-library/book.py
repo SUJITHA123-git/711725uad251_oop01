@@ -2,35 +2,28 @@ from item import Item
 
 
 class Book(Item):
-    # 1. __init__(self, title, author, copies=1): store all three on self
     def __init__(self, title, author, copies=1):
         super().__init__(title, author)
-        self._copies = copies
+        self.copies = copies
 
-    # 2. borrow(self): take one copy and return True, or return False if none are left
     def borrow(self):
-        if self._copies > 0:
-            self._copies -= 1
+        if self.copies > 0:
+            self.copies -= 1
             return True
-        else:
-            return False
+        return False
 
-    # 3. give_back(self): put one copy back
     def give_back(self):
-        self._copies += 1
-
-    # 4. describe(self): return "Title by Author (N available)"
-    @property
-    def available(self):
-        return self._copies
+        self.copies += 1
 
     def describe(self):
-        return f"{self.title} by {self.author} ({self.available} available)"
+        return f"{self.title} by {self.author} ({self.copies} available)"
 
     def loan_days(self):
         return 14
 
-    # class method from_line(cls, line)
+    def __repr__(self):
+        return f"Book({self.title!r}, {self.author!r}, {self.copies})"
+
     @classmethod
     def from_line(cls, line):
         title, author, copies = line.split(";")
