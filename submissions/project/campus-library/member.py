@@ -1,10 +1,25 @@
 class Member:
     def __init__(self, name, max_books=3):
         self.name = name
-        # set max_books (through the property) and start an empty list _books
+        self.max_books = max_books
+        self._books = []
 
     # property max_books, with a setter that allows only 1 to 10
+    @property
+    def max_books(self):
+        return self._max_books
+
+    @max_books.setter
+    def max_books(self, value):
+        if not 1 <= value <= 10:
+            raise ValueError("max_books must be from 1 to 10")
+        self._max_books = value
 
     # read-only property books: _books as a tuple
+    @property
+    def books(self):
+        return tuple(self._books)
 
     # can_borrow(): fewer books than max_books?
+    def can_borrow(self):
+        return len(self._books) < self.max_books
