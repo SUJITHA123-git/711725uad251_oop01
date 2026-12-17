@@ -1,5 +1,6 @@
 from book import Book
 
+
 class EBook(Book):
     def __init__(self, title, author, size_mb):
         # let Book set up title, author and copies, then store size_mb
@@ -16,3 +17,6 @@ class EBook(Book):
 
     def describe(self):
         return f"{self.title} by {self.author} (e-book, {self.size_mb} MB)"
+
+    def loan_days(self):
+        return 7
